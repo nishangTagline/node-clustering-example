@@ -1,0 +1,22 @@
+{
+  "name": "clustering",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node cluster-node.js",
+    "simple": "node simple-server.js",
+    "test:load": "autocannon -c3000 -d3 http://localhost:3000",
+    "test:load:simple": "npm run simple & sleep 2 && autocannon -c2000 -d3 http://localhost:3000 && pkill -f simple-server.js",
+    "test:load:cluster": "npm run start & sleep 2 && autocannon -c2000 -d3 http://localhost:3000 && pkill -f cluster-node.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0"
+  }
+}
